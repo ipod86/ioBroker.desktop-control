@@ -92,6 +92,7 @@
     "loglevel": "info",
     "tier": 3,
     "mode": "daemon",
+    "declareUsedResources": true,
     "type": "utility",
     "compact": true,
     "connectionType": "local",
