@@ -25,6 +25,7 @@ var utils = __toESM(require("@iobroker/adapter-core"));
 var import_mqtt = __toESM(require("mqtt"));
 var import_broker = require("./lib/broker");
 var import_wol = require("./lib/wol");
+var import_usedResources = require("./lib/usedResources");
 var import_correlator = require("./lib/correlator");
 var import_protocol = require("./lib/protocol");
 const RESULT = "result";
@@ -91,6 +92,7 @@ class DesktopControl extends utils.Adapter {
         return;
       }
       this.log.info(`Built-in MQTT broker listens on ${cfg.bind || "0.0.0.0"}:${port}`);
+      void (0, import_usedResources.registerUsedResource)(this, "tcpPort", cfg.bind ? { port, bind: cfg.bind } : { port });
       if (!cfg.username) {
         this.log.warn(
           "The built-in MQTT broker runs without login: every device in the network can connect, send commands to the PCs or fake agent data. Setting a user name and password in the adapter settings is recommended."

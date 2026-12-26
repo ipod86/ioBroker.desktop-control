@@ -7,6 +7,7 @@ import * as utils from '@iobroker/adapter-core';
 import mqtt, { type IClientOptions, type MqttClient } from 'mqtt';
 import { startBroker, type RunningBroker } from './lib/broker';
 import { normalizeMac, sendWol } from './lib/wol';
+import { registerUsedResource } from './lib/usedResources';
 import { Correlator } from './lib/correlator';
 import {
 	commandForStateWrite,
@@ -121,6 +122,7 @@ class DesktopControl extends utils.Adapter {
 				return;
 			}
 			this.log.info(`Built-in MQTT broker listens on ${cfg.bind || '0.0.0.0'}:${port}`);
+			void registerUsedResource(this, 'tcpPort', cfg.bind ? { port, bind: cfg.bind } : { port });
 			if (!cfg.username) {
 				this.log.warn(
 					'The built-in MQTT broker runs without login: every device in the network can connect, send commands to the PCs or fake agent data. Setting a user name and password in the adapter settings is recommended.',
